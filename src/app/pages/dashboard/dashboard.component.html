@@ -1,0 +1,36 @@
+<section class="dashboard-page">
+  <div class="dashboard-shell">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">Fleet overview</p>
+        <h1>Dashboard</h1>
+      </div>
+      <button class="btn btn-danger" (click)="logout()">Logout</button>
+    </header>
+
+    <section class="dashboard-toolbar">
+      <div class="select-card">
+        <h2>Veículos</h2>
+        <select (change)="onSelect($event)" class="form-select" aria-label="Selecionar veículo">
+          @for(veiculo of veiculos; track veiculo.id) {
+            <option [value]="veiculo.id">{{ veiculo.vehicle }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="stats-grid">
+        <app-card [titulo]="'Total de vendas'" [valor]="veiculoSelecionado.volumetotal || 0"></app-card>
+        <app-card [titulo]="'Conectados'" [valor]="veiculoSelecionado.connected || 0"></app-card>
+        <app-card [titulo]="'Soft. Update'" [valor]="veiculoSelecionado.softwareUpdates || 0"></app-card>
+      </div>
+    </section>
+
+    <section class="vehicle-card">
+      <img [src]="getVehicleImage(veiculoSelecionado.img)" [alt]="veiculoSelecionado.vehicle || 'Veículo'">
+    </section>
+
+    <section class="table-card">
+      <app-car-table [vin]="veiculoSelecionado.vin || ''" [vehicleData]="vehicleData"></app-car-table>
+    </section>
+  </div>
+</section>

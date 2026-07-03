@@ -1,0 +1,24 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th>VIN</th>
+      <th>ODÔMETRO</th>
+      <th>NÍVEL DO COMBUSTÍVEL</th>
+      <th>STATUS</th>
+      <th>LATITUDE</th>
+      <th>LONGITUDE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="d-flex gap-2">
+        <input type="text" (change)="onVinChange($event)" [value]="vin" class="form-control">
+      </td>
+      <td>{{ odometroLabel }}</td>
+      <td>{{ fuelLabel }}</td>
+      <td>{{ statusLabel }}</td>
+      <td>{{ latitudeLabel }}</td>
+      <td>{{ longitudeLabel }}</td>
+    </tr>
+  </tbody>
+</table>
